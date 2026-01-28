@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polo Hub | V1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #000000; /* Tam Siyah */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Ana Taşıyıcı */
+        .profile-container {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Profil Resmi */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #333;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Başlık (İsim) */
+        .username {
+            font-size: 2rem;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Gri Kutu (Bio / Script Alanı) */
+        .bio-box {
+            background-color: #111;
+            border: 1px solid #222;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .bio-box:hover {
+            border-color: #444;
+        }
+
+        .bio-title {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .bio-desc {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        /* Kopyala Butonu (Resimdeki stile uygun entegre edildi) */
+        .copy-btn {
+            background-color: #1a1a1a;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .copy-btn:hover {
+            background-color: #ffffff;
+            color: #000;
+        }
+
+        /* Sosyal İkonlar */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            color: #888;
+            font-size: 1.5rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Spotify Tarzı Player (Resimdeki Gibi) */
+        .music-player {
+            background-color: #111;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #222;
+            margin-top: 10px;
+        }
+
+        .album-art {
+            width: 50px;
+            height: 50px;
+            background-image: url('https://avatars.githubusercontent.com/u/1?v=4'); /* Logo buraya */
+            background-size: cover;
+            border-radius: 8px;
+        }
+
+        .track-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .track-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .artist-name {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .controls {
+            color: #fff;
+            font-size: 1.2rem;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Gizli Script (Kopyalamak için) */
+        #scriptText {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <img src="https://avatars.githubusercontent.com/u/1?v=4" alt="Avatar" class="avatar">
+
+        <h1 class="username">Polo Hub</h1>
+
+        <div class="bio-box">
+            <div class="bio-title">LUA SCRIPT DEV &lt;3</div>
+            <div class="bio-desc">Best BloxStrike Script | Mobile & PC</div>
+            
+            <div id="scriptText">loadstring(game:HttpGet("https://raw.githubusercontent.com/polo242c/bloxstrike/refs/heads/main/blox"))()</div>
+            
+            <button class="copy-btn" onclick="copyCode()">
+                <i class="fa-solid fa-copy"></i> Scripti Kopyala
+            </button>
+        </div>
+
+        <div class="socials">
+            <a href="https://discord.gg/8NFcKeM9Ff" target="_blank" class="social-icon"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <div class="music-player">
+            <div class="album-art"></div>
+            <div class="track-info">
+                <div class="track-name">Polo V1 Released</div>
+                <div class="artist-name">Polo Hub • Active</div>
+            </div>
+            <div class="controls">
+                <i class="fa-solid fa-backward-step"></i>
+                <i class="fa-solid fa-pause"></i>
+                <i class="fa-solid fa-forward-step"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function copyCode() {
+            var copyText = document.getElementById("scriptText");
+            navigator.clipboard.writeText(copyText.innerText).then(function() {
+                var btn = document.querySelector(".copy-btn");
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Kopyalandı!';
+                btn.style.backgroundColor = "#fff";
+                btn.style.color = "#000";
+                
+                setTimeout(function() {
+                    btn.innerHTML = '<i class="fa-solid fa-copy"></i> Scripti Kopyala';
+                    btn.style.backgroundColor = "#1a1a1a";
+                    btn.style.color = "#fff";
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
